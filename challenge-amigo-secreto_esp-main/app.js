@@ -3,21 +3,43 @@
 
 // Función para agregar amigos//
 
-const inputAmigo = document.getElementById("amigo");
-const listaAmigos = [];
-
-const ulListaAmigos = document.getElementById("listaAmigos");
-const ulResultado = document.getElementById("resultado");
+let amigo = [];
 
 function agregarAmigo() {
-    if (inputAmigo.value ) {
-        alert("Por favor ingresa un nombre");
-        
+    let inputAmigo = document.getElementById("amigo");
+    let nombreAmigo = inputAmigo.value;
+
+    if (!amigo) {
+        alert("Ingresa un nombre.");
+        return;
     }
-    ListaAmigos.push(inputAmigo.value);
-    ulListaAmigos.innerHTML += `<li>${inputAmigo.value}</li>`;
-};
+    amigo.push(nombreAmigo)
+    inputAmigo.value = "";
+    inputAmigo.focus();
+    renderizarlistaAmigos();
+}
+
+function renderizarlistaAmigos() {
+    let listaAmigos = document.getElementById("listaAmigos");
+    listaAmigos.innerHTML = "";
+
+    for (let i = 0; i < amigo.length; i++) {
+        let item = document.createElement("li");
+        item.textContent = amigo[i];
+        listaAmigos.appendChild(item);
+    }
+}
+
 function sortearAmigo() {
-    const randon = Math.floor(Math.random() * listaAmigos.length);
-    const amigoSecreto = listaAmigos[randon];
-    ulResultado.innerHTML = `<li>${amigoSecreto}</li>`;
+    if (amigo.length < 3) {
+        alert("Necesitas ingresar por lo menos 3 amigos para hacer un sorteo.");
+        return;
+    }
+    let amigoSorteado = amigo[Math.floor(Math.random() * amigo.length)];
+    let resultado = document.getElementById("resultado");
+    resultado.innerHTML = `Tu amigo secreto es: ${amigoSorteado}`;
+
+    let limpiarLista = document.getElementById("listaAmigos")
+    limpiarLista.innerHTML = "";
+}
+
